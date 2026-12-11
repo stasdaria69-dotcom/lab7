@@ -1,0 +1,33 @@
+#include <iostream>
+ using namespace std;
+ void addFee(int a[][3], int rows) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < 3; j++) {
+            if (a[i][j] >= 0 && a[i][j] <= 100) {
+                a[i][j] += 5;
+            }
+        }
+    }
+}
+ int main() {
+    setlocale(LC_ALL, "Rus");
+ const int ROWS = 2;
+    int expenses[ROWS][3];
+  cout << "Введите расходы 2 туристов за 3 дня (0..100):" << endl;
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < 3; j++) {
+cin >> expenses[i][j];
+        }
+    }
+
+    addFee(expenses, ROWS);
+
+    cout << "\nРасходы после добавления сбора (+5):" << endl;
+    for (int i = 0; i < ROWS; i++) {
+        for (int j = 0; j < 3; j++) {
+            cout << expenses[i][j] << "\t";
+        }
+        cout << endl;
+    }
+ return 0;
+}

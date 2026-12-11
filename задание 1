@@ -1,0 +1,24 @@
+#include <iostream>
+ using namespace std;
+ int main() {
+    setlocale(LC_ALL, "Rus");
+    const int DAYS = 5;
+    int expenses[DAYS];
+    cout << "Введите расходы за 5 дней (от 0 до 100):" << endl;
+    for (int i = 0; i < DAYS; i++) {
+        cout << "День " << i + 1 << ": ";
+        cin >> expenses[i];
+   if (expenses[i] < 0 || expenses[i] > 100) {
+            cout << "Ошибка! Число должно быть от 0 до 100." << endl;
+            return 1;
+        }
+    }
+  int maxExpense = expenses[0];
+for (int i = 1; i < DAYS; i++) {
+        if (expenses[i] > maxExpense) {
+            maxExpense = expenses[i];
+        }
+    }
+  cout << "Наибольший расход: " << maxExpense << endl;
+  return 0;
+}

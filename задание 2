@@ -1,0 +1,27 @@
+#include <iostream>
+ using namespace std;
+ int main() {
+    setlocale(LC_ALL, "Rus");
+ const int TOURISTS = 2;
+    const int DAYS = 3;
+    int expenses[TOURISTS][DAYS];
+ for (int i = 0; i < TOURISTS; i++) {
+        cout << "Введите расходы туриста " << i + 1 << " за 3 дня (0..100):" << endl;
+        for (int j = 0; j < DAYS; j++) {
+            cin >> expenses[i][j];
+  if (expenses[i][j] < 0 || expenses[i][j] > 100) {
+                cout << "Ошибка! Значение должно быть от 0 до 100." << endl;
+                return 1;
+            }
+        }
+    }
+cout << "\nСумма расходов по дням:" << endl;
+    for (int j = 0; j < DAYS; j++) {
+        int daySum = 0;
+        for (int i = 0; i < TOURISTS; i++) {
+            daySum += expenses[i][j];
+        }
+        cout << "День " << j + 1 << ": " << daySum << endl;
+    }
+ return 0;
+}
